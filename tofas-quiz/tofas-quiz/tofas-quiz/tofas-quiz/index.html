@@ -1,0 +1,118 @@
+<div style="max-width:820px;margin:20px auto;">
+  <iframe id="tofasFrame" style="width:100%;height:780px;border:1px solid #e2e8f0;border-radius:12px;background:#fff;" srcdoc='
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<style>
+  body{font-family:Tahoma,Arial,sans-serif;margin:0;padding:18px;background:#fff;color:#1e293b}
+  .head{text-align:center;border-bottom:2px solid #f1f5f9;padding-bottom:12px;margin-bottom:16px}
+  .meta{display:flex;justify-content:space-between;font-weight:bold;color:#475569;margin-bottom:10px;font-size:14px}
+  .qbox{background:#f8fafc;border-right:4px solid #2563eb;padding:12px;border-radius:8px;font-weight:bold;margin-bottom:14px}
+  .out{display:block;background:#0f172a;color:#38bdf8;padding:10px;border-radius:6px;margin-top:8px;direction:ltr;text-align:left;white-space:pre-line;font-family:Consolas,monospace}
+  .opts{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+  .opt{border:2px solid #cbd5e1;border-radius:8px;padding:10px;cursor:pointer;background:#fff}
+  .opt.active{border-color:#2563eb;background:#eff6ff}
+  .lbl{display:block;font-weight:bold;color:#1d4ed8;margin-bottom:6px;font-size:13px}
+  pre{direction:ltr;text-align:left;background:#0f172a;color:#e2e8f0;padding:10px;border-radius:6px;overflow-x:auto;margin:0;font-size:12px}
+  .nav{display:flex;justify-content:space-between;gap:10px;border-top:1px solid #e2e8f0;padding-top:12px}
+  button{padding:10px 18px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+  .prev{background:#e2e8f0;color:#334155}
+  .next{background:#2563eb;color:#fff}
+  .sub{background:#16a34a;color:#fff}
+  .err{color:#dc2626;font-weight:bold;text-align:center;margin-bottom:10px;display:none}
+  .res{display:none;text-align:center}
+  .rev{display:none;margin-top:16px;text-align:right}
+  .ritem{border:1px solid #e2e8f0;border-radius:8px;padding:10px;margin-bottom:10px;background:#f8fafc}
+</style>
+</head>
+<body>
+<div class="head">
+  <h3>اختبار توفاس (TOFAS) التفاعلي</h3>
+  <p style="margin:0;color:#64748b;font-size:13px">أجب عن 20 سؤالاً ثم اضغط تسليم لمعرفة الدرجة</p>
+</div>
+<div id="quiz">
+  <div class="meta"><span id="cnt"></span><span id="sol"></span></div>
+  <div class="qbox"><span id="qt"></span><span class="out" id="qo"></span></div>
+  <div class="opts" id="opts"></div>
+  <div class="err" id="err"></div>
+  <div class="nav">
+    <button type="button" class="prev" id="prev">السابق</button>
+    <button type="button" class="next" id="next">التالي</button>
+    <button type="button" class="sub" id="sub" style="display:none">تسليم الاختبار</button>
+  </div>
+</div>
+<div class="res" id="res">
+  <h3 id="score"></h3>
+  <p id="pct"></p>
+  <button type="button" class="next" id="revBtn">مراجعة الإجابات</button>
+  <button type="button" class="prev" id="rstBtn">إعادة الاختبار</button>
+  <div class="rev" id="rev"></div>
+</div>
+<script>
+var Q=[
+  {q:"حدد البرنامج الذي يقوم بإخراج:",o:"12",a:["let time = 10;\ntime = time + 2;\ntime;","let time = 10;\ntime + 2;\ntime;","let time = 10;\ntime = time + 2;\nconsole.log(time);","let time = 10;\ntime + 2;\nconsole.log(time);"],c:2},
+  {q:"حدد البرنامج الذي يقوم بإخراج:",o:"عمل",a:["let schedule = \"\";\nschedule == \"عمل\";\nconsole.log(schedule);","let schedule = \"\";\nschedule == \"عمل\";\nconsole.log = schedule;","let schedule = \"\";\nschedule = \"عمل\";\nconsole.log = schedule;","let schedule = \"\";\nschedule = \"عمل\";\nconsole.log(schedule);"],c:3},
+  {q:"حدد البرنامج الذي يقوم بإخراج ما يلي:",o:"قطار\nحافلة",a:["let vehicle = \"قطار\";\nvehicle;\nvehicle = \"حافلة\";\nvehicle;","let vehicle = \"قطار\";\nconsole.log(vehicle);\nvehicle == \"حافلة\";\nconsole.log(vehicle);","let vehicle = \"قطار\";\nvehicle;\nvehicle == \"حافلة\";\nvehicle;","let vehicle = \"قطار\";\nconsole.log(vehicle);\nvehicle = \"حافلة\";\nconsole.log(vehicle);"],c:3},
+  {q:"حدد البرنامج الذي يقوم بإخراج ما يلي:",o:"ماكي أكبر مني سنا.",a:["let makiAge = 25; let myAge = 15;\nif (makiAge < myAge) { \"ماكي أصغر مني.\"; } else (makiAge > myAge) { \"ماكي أكبر مني سنا.\"; } else { \"ماكي في نفس عمري.\"; }","let makiAge = 25; let myAge = 15;\nif (makiAge < myAge) { console.log(\"ماكي أصغر مني.\"); } else (makiAge > myAge) { console.log(\"ماكي أكبر مني سنا.\"); } else { console.log(\"ماكي في نفس عمري.\"); }","let makiAge = 25; let myAge = 15;\nif (makiAge < myAge) { \"ماكي أصغر مني.\"; } else if (makiAge > myAge) { \"ماكي أكبر مني سنا.\"; } else { \"ماكي في نفس عمري.\"; }","let makiAge = 25; let myAge = 15;\nif (makiAge < myAge) { console.log(\"ماكي أصغر مني.\"); } else if (makiAge > myAge) { console.log(\"ماكي أكبر مني سنا.\"); } else { console.log(\"ماكي في نفس عمري.\"); }"],c:3},
+  {q:"حدد البرنامج الذي يقوم بإخراج ما يلي:",o:"عدد البرتقال يساوي عدد التفاح.",a:["let orangeNum = 10; let appleNum = 10;\nif (orangeNum == appleNum) { console.log(\"عدد البرتقال يساوي عدد التفاح.\"); }","let orangeNum = 10; let appleNum = 10;\nif (orangeNum = appleNum) { \"عدد البرتقال يساوي عدد التفاح.\"; }","let orangeNum = 10; let appleNum = 10;\nif (orangeNum = appleNum) { console.log(\"عدد البرتقال يساوي عدد التفاح.\"); }","let orangeNum = 10; let appleNum = 10;\nif (orangeNum == appleNum) { \"عدد البرتقال يساوي عدد التفاح.\"; }"],c:0},
+  {q:"حدد البرنامج الذي يقوم بإخراج ما يلي:",o:"تم تحديث نتيجة الرياضيات.\nالنتيجة الإجمالية هي كما يلي:\n180",a:["let mathScore = 90; let englishScore = 80; let totalScore = 0;\nconsole.log(\"تم تحديث نتيجة الرياضيات.\");\nmathScore = 100;\ntotalScore = mathScore + englishScore;\nconsole.log(\"النتيجة الإجمالية هي كما يلي:\");\nconsole.log(totalScore);","let mathScore = 90; let englishScore = 80; let totalScore = 0;\nconsole.log(\"تم تحديث نتيجة الرياضيات.\");\nmathScore = 100;\ntotalScore == mathScore + englishScore;\nconsole.log(totalScore);","let mathScore = 90; let englishScore = 80; let totalScore = 0;\nmathScore == 100; totalScore == mathScore + englishScore;\nconsole.log(totalScore);","let mathScore = 90; let englishScore = 80; let totalScore = 0;\nmathScore == 100; totalScore = mathScore + englishScore;\nconsole.log(totalScore);"],c:0},
+  {q:"حدد البرنامج الذي يقوم بإخراج ما يلي:",o:"30\nالإجابة هي 20 أو أكثر.",a:["let num = 15; num = num - 15; console.log(num);\nif (num < 20) { console.log(\"الإجابة أقل من 20.\"); } else { console.log(\"الإجابة هي 20 أو أكثر.\"); }","let num = 15; num = num + 15; console.log(num);\nif (num < 20) { console.log(\"الإجابة أقل من 20.\"); } if { console.log(\"الإجابة هي 20 أو أكثر.\"); }","let num = 15; num = num + 15; console.log(num);\nif (num < 20) { console.log(\"الإجابة أقل من 20.\"); } else { console.log(\"الإجابة هي 20 أو أكثر.\"); }","let num = 15; num = num - 15; console.log(num);\nif (num < 20) { console.log(\"الإجابة أقل من 20.\"); } if { console.log(\"الإجابة هي 20 أو أكثر.\"); }"],c:2},
+  {q:"حدد البرنامج الذي يقوم بإخراج ما يلي:",o:"سأشتري المزيد من الكعك.",a:["let cakeNum = 5; let neededCake = 0;\nneededCake = cakeNum * 2;\nif (neededCake > cakeNum) { console.log(\"سأشتري المزيد من الكعك.\"); } else { console.log(\"الكعك المتوفر لدينا يكفي.\"); }","let cakeNum = 5; let neededCake = 0;\nneededCake = cakeNum * 2;\nif (neededCake < cakeNum) { console.log(\"سأشتري المزيد من الكعك.\"); } else { console.log(\"الكعك المتوفر لدينا يكفي.\"); }","let cakeNum = 5; let neededCake = 0;\nneededCake == cakeNum * 2;\nif (neededCake > cakeNum) { console.log(\"سأشتري المزيد من الكعك.\"); }","let cakeNum = 5; let neededCake = 0;\nneededCake == cakeNum * 2;\nif (neededCake < cakeNum) { console.log(\"سأشتري المزيد من الكعك.\"); }"],c:0},
+  {q:"حدد البرنامج الذي يقوم بإخراج ما يلي:",o:"يرجى إجراء الصيانة.",a:["let lampColor = \"أصفر\";\nif (lampColor == \"أحمر\") { console.log(\"خارج الخدمة.\"); } else if (lampColor == \"أصفر\") { console.log(\"يرجى إجراء الصيانة.\"); } else { console.log(\"قيد التشغيل.\"); }","let lampColor = \"أصفر\";\nif (lampColor == \"أحمر\") { console.log(\"خارج الخدمة.\"); } else (lampColor == \"أصفر\") { console.log(\"يرجى إجراء الصيانة.\"); }","let lampColor = \"أصفر\";\nif (lampColor = \"أحمر\") { console.log(\"خارج الخدمة.\"); } else if (lampColor = \"أصفر\") { console.log(\"يرجى إجراء الصيانة.\"); }","let lampColor = \"أصفر\";\nif (lampColor = \"أحمر\") { console.log(\"خارج الخدمة.\"); } else (lampColor = \"أصفر\") { console.log(\"يرجى إجراء الصيانة.\"); }"],c:0},
+  {q:"حدد البرنامج الذي يقوم بإخراج:",o:"مطلوب الحجز عبر الهاتف.",a:["let peopleNum = 10;\nif (peopleNum > 8) { console.log(\"مطلوب الحجز عبر الهاتف.\"); }","let peopleNum = 10;\nif (peopleNum < 8) { console.log(\"مطلوب الحجز عبر الهاتف.\"); }","let peopleNum == 10;\nif (peopleNum > 8) { console.log(\"مطلوب الحجز عبر الهاتف.\"); }","let peopleNum == 10;\nif (peopleNum < 8) { console.log(\"مطلوب الحجز عبر الهاتف.\"); }"],c:0},
+  {q:"حدد البرنامج الذي يقوم بإخراج:",o:"مساء الخير.",a:["console.log(greeting);\nlet greeting == \"مساء الخير.\";","let greeting == \"مساء الخير.\";\nconsole.log(greeting);","let greeting = \"مساء الخير.\";\nconsole.log(greeting);","console.log(greeting);\nlet greeting = \"مساء الخير.\";"],c:2},
+  {q:"حدد البرنامج الذي يقوم بإخراج ما يلي:",o:"هذه السيارة ممتلئة.",a:["let passengersNum = 4; let carCapacity = 6;\npassengersNum + 2 = passengersNum;\nif (passengersNum > carCapacity) { ... } else if (passengersNum == carCapacity) { console.log(\"هذه السيارة ممتلئة.\"); }","let passengersNum = 4; let carCapacity = 6;\npassengersNum = passengersNum + 2;\nif (passengersNum > carCapacity) { console.log(\"يرجى تقليل عدد الركاب.\"); } else if (passengersNum == carCapacity) { console.log(\"هذه السيارة ممتلئة.\"); } else { console.log(\"لا تزال هذه السيارة تحتوي على مساحة للركاب.\"); }","let passengersNum = 4; let carCapacity = 6;\npassengersNum = passengersNum + 2;\nif (passengersNum > carCapacity) { ... } else if (passengersNum < carCapacity) { console.log(\"هذه السيارة ممتلئة.\"); }","let passengersNum = 4; let carCapacity = 6;\npassengersNum = passengersNum - 2;\nif (passengersNum == carCapacity) { console.log(\"هذه السيارة ممتلئة.\"); }"],c:1},
+  {q:"حدد البرنامج الذي يقوم بإخراج:",o:"الرقم أقل من 5.",a:["let num = 10; num = 4;\nif (num > 5) { console.log(\"الرقم أقل من 5.\"); }","let num = 10; num = 4;\nif (num < 5) { console.log(\"الرقم أقل من 5.\"); }","let num = 10; num == 4;\nif (num > 5) { console.log(\"الرقم أقل من 5.\"); }","let num = 10; num == 4;\nif (num < 5) { console.log(\"الرقم أقل من 5.\"); }"],c:1},
+  {q:"حدد البرنامج الذي يقوم بإخراج ما يلي:",o:"يمكنك شراء هذا المنتج.",a:["let money = 2000; money = money + 2000;\nif (money > 3000) { console.log(\"يمكنك شراء هذا المنتج.\"); } else { console.log(\"لا يمكنك شراء هذا المنتج.\"); }","let money = 2000; money = money - 2000;\nif (money > 3000) { console.log(\"يمكنك شراء هذا المنتج.\"); } else { console.log(\"لا يمكنك شراء هذا المنتج.\"); }","let money = 2000; money + 2000 = money;\nif (money > 3000) { console.log(\"يمكنك شراء هذا المنتج.\"); }","let money = 2000; money = money + 2000;\nif (money < 3000) { console.log(\"يمكنك شراء هذا المنتج.\"); }"],c:0},
+  {q:"حدد البرنامج الذي يقوم بإخراج:",o:"سنصطحبك إلى طاولة.",a:["let peopleNum = 9;\nif else (peopleNum < 3) { ... } else (peopleNum < 10) { console.log(\"سنصطحبك إلى طاولة.\"); }","let peopleNum = 9;\nif else (peopleNum < 3) { ... } else if (peopleNum < 10) { console.log(\"سنصطحبك إلى طاولة.\"); }","let peopleNum = 9;\nif (peopleNum < 3) { ... } else (peopleNum < 10) { console.log(\"سنصطحبك إلى طاولة.\"); }","let peopleNum = 9;\nif (peopleNum < 3) { console.log(\"تفضل إلى طاولة عالية مشتركة.\"); } else if (peopleNum < 10) { console.log(\"سنصطحبك إلى طاولة.\"); } else { console.log(\"سنصطحبك إلى غرفة خاصة.\"); }"],c:3},
+  {q:"حدد البرنامج الذي يقوم بإخراج ما يلي:",o:"يتوفر خصم.\nإجمالي الفاتورة هو كما يلي.\n5500",a:["let stampNum = 5; let price = 6500;\nif (stampNum == 5) { console.log(\"يتوفر خصم.\"); price = price - 1000; }\nconsole.log(\"إجمالي الفاتورة هو كما يلي.\"); console.log(price);","let stampNum = 5; let price = 6500;\nconsole.log(\"إجمالي الفاتورة هو كما يلي.\"); console.log(price);\nif (stampNum == 5) { price = price - 1000; console.log(\"يتوفر خصم.\"); }","let stampNum = 5; let price = 6500;\nelse (stampNum == 5) { console.log(\"يتوفر خصم.\"); price = price - 1000; }","let stampNum = 5; let price = 6500;\nconsole.log(\"إجمالي الفاتورة هو كما يلي.\"); else (stampNum == 5) { ... }"],c:0},
+  {q:"حدد البرنامج الذي يقوم بإخراج:",o:"فوق المتوسط",a:["let score = 80; let average = 60;\nif (score < average) { console.log(\"أقل من المتوسط\"); } else { console.log(\"فوق المتوسط\"); }","let score = 80; let average = 60;\nif (score < average) { console.log(\"أقل من المتوسط\"); } else if { console.log(\"فوق المتوسط\"); }","let score = 80; let average = 60;\nif (score > average) { console.log(\"أقل من المتوسط\"); } else if { console.log(\"فوق المتوسط\"); }","let score = 80; let average = 60;\nif (score > average) { console.log(\"أقل من المتوسط\"); } else { console.log(\"فوق المتوسط\"); }"],c:0},
+  {q:"حدد البرنامج الذي يقوم بإخراج:",o:"الطقس لن يكون جيدا غدا.",a:["let tomorrowWeather = \"ممطر\";\nif (tomorrowWeather = \"مشمس\") { console.log(\"سيكون الطقس لطيفا غدا.\"); } else { console.log(\"الطقس لن يكون جيدا غدا.\"); }","let tomorrowWeather = \"ممطر\";\nif (tomorrowWeather == \"مشمس\") { console.log(\"سيكون الطقس لطيفا غدا.\"); } else { console.log(\"الطقس لن يكون جيدا غدا.\"); }","let tomorrowWeather = \"ممطر\";\nif (tomorrowWeather == \"مشمس\") { console.log(\"سيكون الطقس لطيفا غدا.\"); } if { console.log(\"الطقس لن يكون جيدا غدا.\"); }","let tomorrowWeather = \"ممطر\";\nif (tomorrowWeather = \"مشمس\") { console.log(\"سيكون الطقس لطيفا غدا.\"); } if { console.log(\"الطقس لن يكون جيدا غدا.\"); }"],c:1},
+  {q:"حدد البرنامج الذي يقوم بإخراج:",o:"الساحة الشرقية تضم عدداً أكبر من الحضور الجماهير.",a:["let eastArena = 15000; let westArena = 10000;\nif (eastArena < westArena) { ... } else (eastArena > westArena) { console.log(\"الساحة الشرقية تضم عدداً أكبر من الحضور الجماهير.\"); }","let eastArena = 15000; let westArena = 10000;\nif (eastArena < westArena) { console.log(\"الساحة الغربية تضم عدداً أكبر من الحضور الجماهير.\"); } else if (eastArena > westArena) { console.log(\"الساحة الشرقية تضم عدداً أكبر من الحضور الجماهير.\"); } else { console.log(\"الساحتان الشرقية والغربية متساويتان في عدد الحضور.\"); }","let eastArena = 15000; let westArena = 10000;\nif (eastArena > westArena) { console.log(\"الساحة الغربية...\"); } else if (eastArena < westArena) { console.log(\"الساحة الشرقية...\"); }","let eastArena = 15000; let westArena = 10000;\nif (eastArena > westArena) { ... } else (eastArena < westArena) { ... }"],c:1},
+  {q:"حدد البرنامج الذي يقوم بإخراج ما يلي:",o:"الجميع يمكنه الدخول.",a:["let peopleNum = 180; let venueCapacity = 200;\nif (peopleNum > venueCapacity) { console.log(\"تم تجاوز السعة المحددة.\"); } else if (peopleNum < venueCapacity) { console.log(\"الجميع يمكنه الدخول.\"); } else { console.log(\"ممتلئ تماما.\"); }","let peopleNum = 180; let venueCapacity = 200;\nif (peopleNum < venueCapacity) { console.log(\"تم تجاوز السعة المحددة.\"); } else if (peopleNum > venueCapacity) { console.log(\"الجميع يمكنه الدخول.\"); }","let peopleNum = 180; let venueCapacity = 200;\nif (peopleNum > venueCapacity) { ... } else if (peopleNum == venueCapacity) { console.log(\"الجميع يمكنه الدخول.\"); }","let peopleNum = 180; let venueCapacity = 200;\nif (peopleNum < venueCapacity) { ... } else if (peopleNum == venueCapacity) { console.log(\"الجميع يمكنه الدخول.\"); }"],c:0}
+];
+var idx=0, ans=new Array(Q.length).fill(null);
+function draw(){
+  var item=Q[idx], done=ans.filter(function(x){return x!==null;}).length;
+  document.getElementById("cnt").textContent="السؤال "+(idx+1)+" من "+Q.length;
+  document.getElementById("sol").textContent="تم الحل: "+done+" / "+Q.length;
+  document.getElementById("qt").textContent=item.q;
+  document.getElementById("qo").textContent=item.o;
+  var opts=document.getElementById("opts"); opts.innerHTML="";
+  item.a.forEach(function(code,i){
+    var d=document.createElement("div");
+    d.className="opt"+(ans[idx]===i?" active":"");
+    var l=document.createElement("span"); l.className="lbl"; l.textContent="الاختيار "+(i+1);
+    var p=document.createElement("pre"); p.textContent=code;
+    d.appendChild(l); d.appendChild(p);
+    d.onclick=function(){ans[idx]=i; document.getElementById("err").style.display="none"; draw();};
+    opts.appendChild(d);
+  });
+  document.getElementById("prev").disabled=(idx===0);
+  document.getElementById("next").style.display=(idx===Q.length-1)?"none":"inline-block";
+  document.getElementById("sub").style.display=(idx===Q.length-1)?"inline-block":"none";
+}
+document.getElementById("prev").onclick=function(){if(idx>0){idx--;draw();}};
+document.getElementById("next").onclick=function(){if(idx<Q.length-1){idx++;draw();}};
+document.getElementById("sub").onclick=function(){
+  var m=ans.indexOf(null);
+  if(m!==-1){var e=document.getElementById("err");e.textContent="يرجى حل السؤال رقم "+(m+1)+" أولاً.";e.style.display="block";idx=m;draw();return;}
+  var sc=0, rev=document.getElementById("rev"); rev.innerHTML="";
+  Q.forEach(function(item,k){
+    var ok=ans[k]===item.c; if(ok)sc++;
+    rev.innerHTML+="<div class=\"ritem\"><b>سؤال "+(k+1)+":</b> "+(ok?"صحيح":"خطأ")+" — إجابتك: الاختيار "+(ans[k]+1)+(!ok?" | الصحيح: الاختيار "+(item.c+1):"")+"</div>";
+  });
+  document.getElementById("score").textContent="درجتك: "+sc+" / "+Q.length;
+  document.getElementById("pct").textContent="النسبة: "+Math.round(sc/Q.length*100)+"%";
+  document.getElementById("quiz").style.display="none";
+  document.getElementById("res").style.display="block";
+};
+document.getElementById("revBtn").onclick=function(){var r=document.getElementById("rev");r.style.display=r.style.display==="block"?"none":"block";};
+document.getElementById("rstBtn").onclick=function(){idx=0;ans=new Array(Q.length).fill(null);document.getElementById("rev").style.display="none";document.getElementById("res").style.display="none";document.getElementById("quiz").style.display="block";draw();};
+draw();
+</script>
+</body>
+</html>
+  '></iframe>
+</div>
